@@ -1,0 +1,10 @@
+{
+  "name": "Kalem ve Kelâm · Osmanlıca",
+  "short_name": "Kalem ve Kelâm",
+  "lang": "tr",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fbf8f1",
+  "theme_color": "#16233d",
+  "icons": [{ "src": "ikon-192.png", "sizes": "192x192", "type": "image/png" }, { "src": "ikon-512.png", "sizes": "512x512", "type": "image/png" }, { "src": "ikon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
