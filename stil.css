@@ -107,3 +107,4 @@ table.kel td.ar { font-size: 22px; text-align: right; }
 }
 
 .yayin-not { font-size: 13px; color: #6b5a2a; margin-bottom: 6px; } .yayin-not:empty { display: none; } .yayin-not a { color: #1d3557; }
+.bize-yazin { font-size: 14px; margin: 0 0 8px; } .bize-yazin a { color: var(--lac2); font-weight: bold; }

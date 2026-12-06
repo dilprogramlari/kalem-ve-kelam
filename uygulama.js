@@ -14,6 +14,7 @@ const rikaMetni = s => s.replace(/ڭ/g, "ك"); // Aref Ruqaa'da ڭ yok
 /* ---------- kayıt (localStorage) ---------- */
 const ANAH = "kalem-kelam-v1";
 const YAYIN = /github\.io$/.test(location.hostname);   // internetteki yayın sürümü
+const BIZE_YAZIN = "https://docs.google.com/forms/d/e/1FAIpQLSeKX5NBeBaiudzAsx7XNRmrNlDMBv82fJ-GYELKQKSLqEJMTQ/viewform?usp=pp_url&entry.929041082=" + encodeURIComponent("Kalem ve Kelâm (Osmanlıca)");
 const K = (() => { try { return JSON.parse(localStorage.getItem(ANAH)) || {}; } catch (e) { return {}; } })();
 K.skor ??= {}; K.okuma ??= []; K.harf ??= []; K.hafta ??= 8; K.gecmis ??= [];
 const kaydet = () => { try { localStorage.setItem(ANAH, JSON.stringify(K)); } catch (e) {} };
@@ -390,7 +391,10 @@ function araclarSayfa() {
     <p><b>Hicrî → Milâdî</b></p><div class="ayar"><input type="number" id="hg" min="1" max="30" value="1" style="width:70px"><select id="ha">${HICRI_AY.map((a, k) => `<option value="${k + 1}">${a}</option>`).join("")}</select><input type="number" id="hy" min="1" max="1600" value="1300" style="width:90px"> <button class="dugme" id="hc">Çevir</button></div>
     <div id="hs" class="buyuksonuc" style="font-size:21px"></div>
     <p class="aciklama">Hicrî hesap Ümmü'l-Kurâ takvimine göre yapılır; belgedeki tarih rü'yete göre bir gün farklı olabilir. 1582 öncesi milâdî tarihler, tarih kitaplarındaki gibi Jülyen takvimiyle girilir ve gösterilir (ör. İstanbul'un fethi: 29 Mayıs 1453 = 20 Cemâziyelevvel 857). Rûmî (mâlî) yıl 1 Mart'ta başlar ve yaklaşık değer olarak verilir; 1917 öncesi Rûmî gün-ay ayrıca 13 gün geriden gelir.</p>
-    <h2>Hicrî ay kısaltmaları</h2><table class="kel">${V.aylar.map(([k, l, a]) => `<tr><td class="ar">${esc(k)}</td><td>${esc(l)}</td><td>${esc(a)}</td></tr>`).join("")}</table></div>`;
+    <h2>Hicrî ay kısaltmaları</h2><table class="kel">${V.aylar.map(([k, l, a]) => `<tr><td class="ar">${esc(k)}</td><td>${esc(l)}</td><td>${esc(a)}</td></tr>`).join("")}</table></div>
+   <div class="kart bize-yazin-kart" style="margin-top:16px"><h2 style="margin-top:0">✉️ Bize Yazın</h2>
+    <p class="aciklama">Bir hata gördünüz mü, bir öneriniz mi var? Bize yazın; cevap almak isterseniz e-posta adresinizi bırakabilirsiniz. (İnternet bağlantısı gerekir.)</p>
+    <a class="dugme" href="${BIZE_YAZIN}" target="_blank" rel="noopener">✉️ Bize Yazın</a></div>`;
   const eb = document.getElementById("eb");
   const hesap = () => { const r = ebcedHesapla(eb.value); document.getElementById("ebs").textContent = `Toplam: ${r.t}`; document.getElementById("ebd").innerHTML = r.d.join(" + "); };
   eb.oninput = hesap; hesap();
